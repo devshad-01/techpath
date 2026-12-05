@@ -20,7 +20,6 @@ An expert system for personalized tech career guidance, built entirely in **SWI-
 - [API Reference](#api-reference)
 - [Knowledge Base](#knowledge-base)
 - [Inference Engine](#inference-engine)
-- [Color Palette](#color-palette)
 - [License](#license)
 
 ---
@@ -254,25 +253,6 @@ confidence = (matched_weight / total_possible_weight) × 100
 | `analyze_profile/3`      | Main entry point — takes attribute IDs + top_n, returns ranked matches |
 | `calculate_confidence/5` | Computes weighted confidence score for a career                        |
 | `generate_explanation/4` | Produces human-readable match explanation                              |
-
-### How It Works
-
-1. User submits a list of attribute IDs (skills + interests + personality)
-2. For each career, the engine finds overlapping attributes
-3. Matched attribute weights are summed and divided by total possible weight
-4. Careers are ranked by confidence percentage (descending)
-5. An explanation is generated grouping matched attributes by type
-
----
-
-## Color Palette
-
-| Color | Hex       | Role                     |
-| ----- | --------- | ------------------------ |
-| Plum  | `#584053` | Primary — headings, CTAs |
-| Teal  | `#8DC6BF` | Secondary — accents      |
-| Gold  | `#FCBC66` | Accent — highlights      |
-| Coral | `#F97B4F` | Error — warnings         |
 
 ---
 
