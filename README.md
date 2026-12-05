@@ -11,6 +11,7 @@ An expert system for personalized tech career guidance, built entirely in **SWI-
 ## Table of Contents
 
 - [Overview](#overview)
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
@@ -35,6 +36,18 @@ Users interact with a 4-step wizard:
 2. **Skills** — Choose programming languages, tools, and frameworks you know
 3. **Personality** — Identify work-style traits that describe you
 4. **Results** — Get ranked career recommendations with confidence scores and explanations
+
+---
+
+## Screenshots
+
+| Landing | Assessment wizard |
+|---|---|
+| ![Landing page](docs/screenshots/landing.png) | ![Skills step of the assessment wizard](docs/screenshots/wizard.png) |
+
+| Results | Admin panel |
+|---|---|
+| ![Ranked career matches with confidence scores](docs/screenshots/results.png) | ![Admin panel listing careers](docs/screenshots/admin.png) |
 
 ---
 
@@ -77,12 +90,7 @@ TechPath/
 ├── admin.pl                # Admin module (placeholder for future auth)
 ├── persistence.pl          # Persistence module (placeholder for snapshot/restore)
 ├── .gitignore
-├── data/                   # Reserved for knowledge base snapshots
-├── PRD/
-│   ├── README.md           # Project requirements overview
-│   ├── SPRINT_1.md         # Sprint 1: Foundation
-│   ├── SPRINT_2.md         # Sprint 2: UX & Wizard
-│   └── SPRINT_3.md         # Sprint 3: Admin & Polish
+├── docs/screenshots/       # Images used by this README
 └── static/
     ├── favicon.svg         # Custom SVG favicon
     ├── css/
@@ -112,6 +120,12 @@ swipl main.pl
 ```
 
 The application will be available at **http://localhost:5000**.
+
+### Without installing SWI-Prolog
+
+```bash
+docker run --rm -p 5000:5000 -v "$PWD":/app -w /app swipl:stable swipl main.pl
+```
 
 ### Verify
 
@@ -166,19 +180,30 @@ curl -X POST http://localhost:5000/api/analyze \
 {
   "results": [
     {
-      "id": 1,
+      "career_id": 1,
       "title": "Data Scientist",
-      "confidence": 72.5,
-      "explanation": "Strong match based on skills: Python, Statistics; interests: Data Analysis; personality: Analytical Thinking",
+      "confidence": 43.3,
+      "description": "Analyzes complex datasets to extract actionable insights ...",
+      "explanation": "Recommended because your skills in Python, your interest in Data Science, your Analytical personality align with the core requirements of a Data Scientist (confidence: 43.3%).",
+      "matched_attributes": [
+        { "id": 1, "name": "Python", "type": "skill", "weight": 10 }
+      ],
+      "missing_attributes": [
+        { "id": 5, "name": "SQL", "type": "skill", "weight": 9 }
+      ],
       "metadata": {
-        "salary_range": "$95,000 - $150,000",
-        "demand_level": "Very High",
-        "education": "Bachelor's/Master's"
+        "salary": "$95K-$140K",
+        "demand": "high",
+        "education": "Bachelor's / Master's in CS, Statistics, or related field"
       }
     }
   ]
 }
 ```
+
+`matched_attributes` are the profile attributes that contributed to the score;
+`missing_attributes` are the career's remaining requirements, useful for showing a user
+what to learn next.
 
 ### Admin Endpoints
 
@@ -260,7 +285,8 @@ confidence = (matched_weight / total_possible_weight) × 100
 | 2      | UX — Landing page, wizard, results     | ✅ Complete |
 | 3      | Admin panel, persistence, polish       | ✅ Complete |
 
-Detailed sprint documents available in the [`PRD/`](PRD/) directory.
+Sprint documents live in a local `PRD/` directory, which is gitignored and not part of
+this repository.
 
 ---
 
