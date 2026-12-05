@@ -21,7 +21,6 @@ An expert system for personalized tech career guidance, built entirely in **SWI-
 - [Knowledge Base](#knowledge-base)
 - [Inference Engine](#inference-engine)
 - [Color Palette](#color-palette)
-- [Sprint Plan](#sprint-plan)
 - [License](#license)
 
 ---
@@ -274,19 +273,6 @@ confidence = (matched_weight / total_possible_weight) × 100
 | Teal  | `#8DC6BF` | Secondary — accents      |
 | Gold  | `#FCBC66` | Accent — highlights      |
 | Coral | `#F97B4F` | Error — warnings         |
-
----
-
-## Sprint Plan
-
-| Sprint | Focus                                  | Status      |
-| ------ | -------------------------------------- | ----------- |
-| 1      | Foundation — KB, inference engine, API | ✅ Complete |
-| 2      | UX — Landing page, wizard, results     | ✅ Complete |
-| 3      | Admin panel, persistence, polish       | ✅ Complete |
-
-Sprint documents live in a local `PRD/` directory, which is gitignored and not part of
-this repository.
 
 ---
 
